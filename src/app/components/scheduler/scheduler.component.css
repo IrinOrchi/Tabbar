@@ -112,6 +112,20 @@
   display: none;
 }
 
+::ng-deep .mat-mdc-tab-label-container .mdc-tab:not(:first-child) {
+  border-left: 1px solid #d1d5db !important;
+}
+
+::ng-deep .mat-mdc-tab-label-container .mat-mdc-tab-label:not(:first-child) {
+  border-left: 1px solid #d1d5db !important;
+}
+
+::ng-deep .mat-mdc-tab-labels .mdc-tab:not(:first-child) {
+  border-left: 1px solid #d1d5db !important;
+}
+
+
+
 ::ng-deep .mat-mdc-tab-labels {
   overflow-x: auto;
   scrollbar-width: thin;
