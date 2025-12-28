@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatTabsModule, MatTabLabel } from '@angular/material/tabs';
 import { StorageService } from '../../services/storage.service';
 import { DateUtils } from '../../utils/date.utils';
 import { Event, Venue, DayInfo } from '../../models/event.model';
@@ -7,7 +8,7 @@ import { Event, Venue, DayInfo } from '../../models/event.model';
 @Component({
   selector: 'app-scheduler',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatTabsModule],
   templateUrl: './scheduler.component.html',
   styleUrl: './scheduler.component.css'
 })

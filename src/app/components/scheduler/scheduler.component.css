@@ -1,21 +1,154 @@
-/* Day Tab Bar Scrollbar */
-.day-tab-scroll::-webkit-scrollbar {
+::ng-deep .no-border-tabs,
+::ng-deep .no-border-tabs.mat-mdc-tab-group {
+  height: auto;
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-group {
+  height: auto;
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-group * {
+  border-bottom: none !important;
+}
+
+::ng-deep .mat-mdc-tab-group::before,
+::ng-deep .mat-mdc-tab-group::after {
+  display: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-header {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-header::before,
+::ng-deep .mat-mdc-tab-header::after {
+  display: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-header-pagination {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-group .mat-mdc-tab-header {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-header-container {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-group .mat-mdc-tab-header .mat-mdc-tab-header-container {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-header-pagination-controls {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-header-pagination-disabled {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-label {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mat-mdc-tab-label::before,
+::ng-deep .mat-mdc-tab-label::after {
+  display: none !important;
+  border: none !important;
+}
+
+::ng-deep .mdc-tab {
+  border-bottom: none !important;
+  border: none !important;
+}
+
+::ng-deep .mdc-tab::before,
+::ng-deep .mdc-tab::after {
+  display: none !important;
+  border: none !important;
+}
+
+::ng-deep .mdc-tab-indicator {
+  display: none !important;
+}
+
+::ng-deep .mdc-tab-indicator__content {
+  display: none !important;
+}
+
+/* Additional aggressive border removal */
+::ng-deep app-scheduler .mat-mdc-tab-group,
+::ng-deep app-scheduler .mat-mdc-tab-header,
+::ng-deep app-scheduler .mat-mdc-tab-header-container {
+  border-bottom: 0 !important;
+  border: 0 !important;
+  border-width: 0 !important;
+}
+
+::ng-deep app-scheduler mat-tab-group,
+::ng-deep app-scheduler mat-tab-group .mat-mdc-tab-header {
+  border-bottom: 0 !important;
+  border: 0 !important;
+  border-width: 0 !important;
+}
+
+::ng-deep .mat-mdc-tab-body-wrapper {
+  display: none;
+}
+
+::ng-deep .mat-mdc-tab-labels {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar {
   height: 6px;
 }
 
-.day-tab-scroll::-webkit-scrollbar-track {
+::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar-track {
   background: #f1f1f1;
 }
 
-.day-tab-scroll::-webkit-scrollbar-thumb {
+::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar-thumb {
   background: #888;
   border-radius: 3px;
 }
 
-.day-tab-scroll::-webkit-scrollbar-thumb:hover {
+::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
 
+/* Hide scrollbar on time axis */
+::ng-deep #timeAxis::-webkit-scrollbar,
+.time-axis::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::ng-deep #timeAxis,
+.time-axis {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* General scrollbar styling for event grid */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
