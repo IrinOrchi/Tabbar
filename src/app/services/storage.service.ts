@@ -25,7 +25,11 @@ export class StorageService {
     return [
       { id: '1', name: 'Venue 1' },
       { id: '2', name: 'Venue 2' },
-      { id: '3', name: 'Venue 3' }
+      { id: '3', name: 'Venue 3' },
+      { id: '4', name: 'Venue 4' },
+      { id: '5', name: 'Venue 5' },
+      { id: '6', name: 'Venue 6' },
+      { id: '7', name: 'Venue 7' }
     ];
   }
 
