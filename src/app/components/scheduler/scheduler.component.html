@@ -1,0 +1,104 @@
+<div class="w-full h-screen flex flex-col bg-gray-50">
+  <!-- Day Tab Bar -->
+  <div class="flex-shrink-0 bg-white border-b border-gray-200 shadow-sm">
+    <mat-tab-group 
+      [(selectedIndex)]="selectedDayIndex"
+      (selectedIndexChange)="onDayChange($event)"
+      class="w-full"
+      [dynamicHeight]="false">
+      @for (day of days; track day.date) {
+        <mat-tab [label]="day.dayName">
+          <div class="px-4 py-2 text-sm text-gray-600">
+            Date: {{ day.date }}
+          </div>
+        </mat-tab>
+      }
+    </mat-tab-group>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex overflow-hidden">
+    <!-- Time Axis (Fixed Left) -->
+    <div 
+      #timeAxis
+      class="w-24 flex-shrink-0 overflow-y-auto overflow-x-hidden bg-white border-r border-gray-200"
+      style="scrollbar-width: thin;">
+      <div class="relative" style="min-height: 5760px;">
+        @for (time of timeSlots; track time) {
+          <div 
+            class="h-15 border-b border-gray-100 flex items-center justify-end pr-2 text-xs text-gray-600"
+            [style.height.px]="60">
+            {{ time }}
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Venue and Event Grid (Scrollable) -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <!-- Venue Header (Sticky) -->
+      <div 
+        #venueHeader
+        class="flex-shrink-0 bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm overflow-x-auto"
+        style="scrollbar-width: thin;">
+        <div class="flex" style="min-width: max-content;">
+          @for (venue of venues; track venue.id) {
+            <div 
+              class="w-64 flex-shrink-0 border-r border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 bg-gray-50">
+              {{ venue.name }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Event Grid (Scrollable) -->
+      <div 
+        #eventGrid
+        class="flex-1 overflow-auto bg-white"
+        style="scrollbar-width: thin;">
+        <div class="flex relative" style="min-height: 5760px; min-width: max-content;">
+          <!-- Venue Columns -->
+          @for (venue of venues; track venue.id) {
+            <div 
+              class="w-64 flex-shrink-0 border-r border-gray-100 relative">
+              <!-- Time Slot Grid Lines -->
+              @for (time of timeSlots; track time) {
+                <div 
+                  class="absolute w-full border-b border-gray-100"
+                  [style.top.px]="DateUtils.getPositionFromTime(time)"
+                  [style.height.px]="60">
+                </div>
+              }
+
+              <!-- Events -->
+              @for (event of getEventsForDateAndVenue(getSelectedDate(), venue.id); track event.id) {
+                <div 
+                  class="absolute left-1 right-1 rounded-md shadow-sm cursor-pointer hover:shadow-md transition-shadow z-10"
+                  [ngStyle]="getEventStyle(event)"
+                  (click)="onEventClick(event, $event)">
+                  <div class="p-2 text-white text-xs font-medium h-full flex flex-col justify-between">
+                    <div class="truncate">{{ event.title }}</div>
+                    <div class="text-xs opacity-90">
+                      {{ event.startTime }} - {{ event.endTime }}
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- Clickable Time Slots (for creating events) -->
+              @for (time of timeSlots; track time) {
+                <div 
+                  class="absolute w-full hover:bg-blue-50 hover:bg-opacity-30 cursor-pointer z-0"
+                  [style.top.px]="DateUtils.getPositionFromTime(time)"
+                  [style.height.px]="60"
+                  (click)="onTimeSlotClick(venue.id, time)">
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
