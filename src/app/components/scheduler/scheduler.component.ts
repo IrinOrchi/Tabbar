@@ -1,9 +1,11 @@
 import { Component, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTabsModule, MatTabLabel } from '@angular/material/tabs';
+import { MatDialog } from '@angular/material/dialog';
 import { StorageService } from '../../services/storage.service';
 import { DateUtils } from '../../utils/date.utils';
 import { Event, Venue, DayInfo } from '../../models/event.model';
+import { EventModalComponent, EventModalData } from '../event-modal/event-modal.component';
 
 @Component({
   selector: 'app-scheduler',
@@ -25,7 +27,10 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
   todayDate: string = '';
   DateUtils = DateUtils; // Expose DateUtils to template
 
-  constructor(private storageService: StorageService) {}
+  constructor(
+    private storageService: StorageService,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit(): void {
     this.days = DateUtils.getDaysOfWeek();
@@ -144,63 +149,110 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
   onEventClick(event: Event, $event: MouseEvent): void {
     $event.stopPropagation(); 
     
-    const action = prompt(`Event: ${event.title}\n\nEnter new title (or leave empty to delete):`);
-    if (action === null) {
-      return; 
-    }
-    
-    if (action.trim() === '') {
-      if (confirm('Delete this event?')) {
-        this.storageService.deleteEvent(event.id);
+    const dialogData: EventModalData = {
+      mode: 'edit',
+      title: event.title,
+      startTime: event.startTime,
+      endTime: event.endTime
+    };
+
+    const dialogRef = this.dialog.open(EventModalComponent, {
+      width: '450px',
+      data: dialogData,
+      position: {
+        top: '50%',
+        left: '50%'
+      },
+      panelClass: 'event-modal-panel'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === 'delete') {
+        const deleteDialogData: EventModalData = {
+          mode: 'delete'
+        };
+        const deleteDialogRef = this.dialog.open(EventModalComponent, {
+          width: '400px',
+          data: deleteDialogData,
+          position: {
+            top: '50%',
+            left: '50%'
+          },
+          panelClass: 'event-modal-panel'
+        });
+        
+        deleteDialogRef.afterClosed().subscribe(deleteResult => {
+          if (deleteResult === 'delete') {
+            this.storageService.deleteEvent(event.id);
+            this.events = this.storageService.getEvents();
+          }
+        });
+      } else if (result && result.title) {
+        event.title = result.title;
+        if (result.startTime) {
+          event.startTime = result.startTime;
+        }
+        if (result.endTime) {
+          event.endTime = result.endTime;
+        }
+        this.storageService.updateEvent(event);
         this.events = this.storageService.getEvents();
       }
-    } else {
-      event.title = action.trim();
-      this.storageService.updateEvent(event);
-      this.events = this.storageService.getEvents();
-    }
+    });
   }
 
   onTimeSlotClick(venueId: string, time: string): void {
-    const title = prompt('Enter event title:');
-    if (!title || title.trim() === '') {
-      return; 
-    }
-    
-    const durationInput = prompt('Enter event duration in minutes (e.g., 30, 60, 90):', '30');
-    if (!durationInput) {
-      return;
-    }
-    
-    const duration = parseInt(durationInput, 10);
-    if (isNaN(duration) || duration <= 0) {
-      alert('Please enter a valid duration in minutes (e.g., 30, 60, 90)');
-      return;
-    }
-    
-    const startMinutes = DateUtils.timeToMinutes(time);
-    const endMinutes = startMinutes + duration;
-    
-    if (endMinutes > 1440) {
-      alert('Event end time cannot exceed 24:00. Please choose a shorter duration.');
-      return;
-    }
-    
-    const endTime = DateUtils.minutesToTime(endMinutes);
-    const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
-    const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    
-    const newEvent: Event = {
-      id: Date.now().toString(),
-      venueId,
-      title: title.trim(),
+    const dialogData: EventModalData = {
+      mode: 'create',
       startTime: time,
-      endTime,
-      date: this.getSelectedDate(),
-      color: randomColor
+      duration: 30
     };
-    this.storageService.addEvent(newEvent);
-    this.events = this.storageService.getEvents();
+
+    const dialogRef = this.dialog.open(EventModalComponent, {
+      width: '450px',
+      data: dialogData,
+      position: {
+        top: '50%',
+        left: '50%'
+      },
+      panelClass: 'event-modal-panel'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.title && result.duration) {
+        const duration = result.duration;
+        
+        if (duration <= 0 || isNaN(duration)) {
+          return;
+        }
+        
+        const startMinutes = DateUtils.timeToMinutes(time);
+        const endMinutes = startMinutes + duration;
+        
+        if (endMinutes > 1440) {
+          alert('Event end time cannot exceed 24:00. Please choose a shorter duration.');
+          // Reopen modal with previous values
+          this.onTimeSlotClick(venueId, time);
+          return;
+        }
+        
+        const endTime = DateUtils.minutesToTime(endMinutes);
+        const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        const newEvent: Event = {
+          id: Date.now().toString(),
+          venueId,
+          title: result.title,
+          startTime: time,
+          endTime,
+          date: this.getSelectedDate(),
+          color: randomColor
+        };
+        this.storageService.addEvent(newEvent);
+        this.events = this.storageService.getEvents();
+      }
+    });
   }
 }
 
