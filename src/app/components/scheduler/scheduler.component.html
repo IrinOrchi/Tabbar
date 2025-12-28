@@ -1,6 +1,6 @@
 <div class="w-full h-screen flex flex-col bg-gray-50">
   <!-- Day Tab Bar -->
-  <div class="flex-shrink-0 bg-white shadow-sm" style="border-bottom: none !important; border: none !important;">
+  <div class="flex-shrink-0 bg-white shadow-sm mb-2" style="border-bottom: none !important; border: none !important;">
     <mat-tab-group 
       [(selectedIndex)]="selectedDayIndex"
       (selectedIndexChange)="onDayChange($event)"
@@ -30,7 +30,7 @@
       <div class="w-24 flex-shrink-0 border-r border-gray-200 bg-gray-50"></div>
       @for (venue of venues; track venue.id) {
         <div 
-          class="w-80 flex-shrink-0 border-r border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 bg-gray-50">
+          class="w-80 flex-shrink-0 border-r border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 bg-gray-50 flex items-center justify-center">
           {{ venue.name }}
         </div>
       }

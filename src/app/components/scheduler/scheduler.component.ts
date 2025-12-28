@@ -167,7 +167,26 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
       return; 
     }
     
-    const endTime = DateUtils.minutesToTime(DateUtils.timeToMinutes(time) + 30);
+    const durationInput = prompt('Enter event duration in minutes (e.g., 30, 60, 90):', '30');
+    if (!durationInput) {
+      return;
+    }
+    
+    const duration = parseInt(durationInput, 10);
+    if (isNaN(duration) || duration <= 0) {
+      alert('Please enter a valid duration in minutes (e.g., 30, 60, 90)');
+      return;
+    }
+    
+    const startMinutes = DateUtils.timeToMinutes(time);
+    const endMinutes = startMinutes + duration;
+    
+    if (endMinutes > 1440) {
+      alert('Event end time cannot exceed 24:00. Please choose a shorter duration.');
+      return;
+    }
+    
+    const endTime = DateUtils.minutesToTime(endMinutes);
     const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
     const randomColor = colors[Math.floor(Math.random() * colors.length)];
     
