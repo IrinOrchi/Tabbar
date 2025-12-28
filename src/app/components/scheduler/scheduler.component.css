@@ -1,39 +1,21 @@
-/* Material Tabs Customization */
-::ng-deep .mat-mdc-tab-group {
-  height: auto;
-}
-
-::ng-deep .mat-mdc-tab-header {
-  border-bottom: none;
-}
-
-::ng-deep .mat-mdc-tab-body-wrapper {
-  display: none;
-}
-
-::ng-deep .mat-mdc-tab-labels {
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar {
+/* Day Tab Bar Scrollbar */
+.day-tab-scroll::-webkit-scrollbar {
   height: 6px;
 }
 
-::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar-track {
+.day-tab-scroll::-webkit-scrollbar-track {
   background: #f1f1f1;
 }
 
-::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar-thumb {
+.day-tab-scroll::-webkit-scrollbar-thumb {
   background: #888;
   border-radius: 3px;
 }
 
-::ng-deep .mat-mdc-tab-labels::-webkit-scrollbar-thumb:hover {
+.day-tab-scroll::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
 
-/* Custom scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

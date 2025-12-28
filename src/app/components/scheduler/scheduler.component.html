@@ -1,19 +1,24 @@
 <div class="w-full h-screen flex flex-col bg-gray-50">
   <!-- Day Tab Bar -->
-  <div class="flex-shrink-0 bg-white border-b border-gray-200 shadow-sm">
-    <mat-tab-group 
-      [(selectedIndex)]="selectedDayIndex"
-      (selectedIndexChange)="onDayChange($event)"
-      class="w-full"
-      [dynamicHeight]="false">
-      @for (day of days; track day.date) {
-        <mat-tab [label]="day.dayName">
-          <div class="px-4 py-2 text-sm text-gray-600">
-            Date: {{ day.date }}
-          </div>
-        </mat-tab>
-      }
-    </mat-tab-group>
+  <div class="flex-shrink-0 bg-white shadow-sm">
+    <div class="overflow-x-auto" style="scrollbar-width: thin;">
+      <div class="flex min-w-max border-b border-gray-200">
+        @for (day of days; track day.date) {
+          <button
+            type="button"
+            (click)="onDayChange($index)"
+            [class.bg-blue-50]="isToday(day.date)"
+            [class.border-b-2]="selectedDayIndex === $index"
+            [class.border-blue-500]="selectedDayIndex === $index"
+            [class.text-blue-600]="selectedDayIndex === $index || isToday(day.date)"
+            [class.font-semibold]="selectedDayIndex === $index || isToday(day.date)"
+            class="flex-shrink-0 px-6 py-3 text-center border-b-2 border-transparent hover:bg-gray-50 transition-colors cursor-pointer min-w-[120px]">
+            <div class="text-sm font-medium">{{ day.dayName }}</div>
+            <div class="text-xs text-gray-600 mt-1">Date: {{ day.date }}</div>
+          </button>
+        }
+      </div>
+    </div>
   </div>
 
   <!-- Main Content Area -->

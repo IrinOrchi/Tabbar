@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatTabsModule } from '@angular/material/tabs';
 import { StorageService } from '../../services/storage.service';
 import { DateUtils } from '../../utils/date.utils';
 import { Event, Venue, DayInfo } from '../../models/event.model';
@@ -8,7 +7,7 @@ import { Event, Venue, DayInfo } from '../../models/event.model';
 @Component({
   selector: 'app-scheduler',
   standalone: true,
-  imports: [CommonModule, MatTabsModule],
+  imports: [CommonModule],
   templateUrl: './scheduler.component.html',
   styleUrl: './scheduler.component.css'
 })
@@ -22,20 +21,30 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
   events: Event[] = [];
   timeSlots: string[] = [];
   selectedDayIndex = 0;
+  todayDate: string = '';
   DateUtils = DateUtils; // Expose DateUtils to template
 
   constructor(private storageService: StorageService) {}
 
   ngOnInit(): void {
     this.days = DateUtils.getDaysOfWeek();
+    this.todayDate = DateUtils.formatDate(new Date());
     this.venues = this.storageService.getVenues();
     this.events = this.storageService.getEvents();
     this.timeSlots = DateUtils.generateTimeSlots();
     
-    // Initialize with sample data if no events exist
+    const todayIndex = this.days.findIndex(day => day.date === this.todayDate);
+    if (todayIndex !== -1) {
+      this.selectedDayIndex = todayIndex;
+    }
+    
     if (this.events.length === 0) {
       this.initializeSampleData();
     }
+  }
+
+  isToday(date: string): boolean {
+    return date === this.todayDate;
   }
 
   private initializeSampleData(): void {
@@ -87,7 +96,6 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
       const timeAxis = this.timeAxisRef.nativeElement;
       const venueHeader = this.venueHeaderRef.nativeElement;
 
-      // Sync vertical scroll between time axis and event grid
       eventGrid.addEventListener('scroll', () => {
         timeAxis.scrollTop = eventGrid.scrollTop;
       });
@@ -96,7 +104,6 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
         eventGrid.scrollTop = timeAxis.scrollTop;
       });
 
-      // Sync horizontal scroll between venue header and event grid
       eventGrid.addEventListener('scroll', () => {
         venueHeader.scrollLeft = eventGrid.scrollLeft;
       });
@@ -134,21 +141,19 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
   }
 
   onEventClick(event: Event, $event: MouseEvent): void {
-    $event.stopPropagation(); // Prevent triggering time slot click
+    $event.stopPropagation(); 
     
     const action = prompt(`Event: ${event.title}\n\nEnter new title (or leave empty to delete):`);
     if (action === null) {
-      return; // User cancelled
+      return; 
     }
     
     if (action.trim() === '') {
-      // Delete event
       if (confirm('Delete this event?')) {
         this.storageService.deleteEvent(event.id);
         this.events = this.storageService.getEvents();
       }
     } else {
-      // Update event title
       event.title = action.trim();
       this.storageService.updateEvent(event);
       this.events = this.storageService.getEvents();
@@ -156,10 +161,9 @@ export class SchedulerComponent implements OnInit, AfterViewInit {
   }
 
   onTimeSlotClick(venueId: string, time: string): void {
-    // Handle time slot click (create new event)
     const title = prompt('Enter event title:');
     if (!title || title.trim() === '') {
-      return; // User cancelled or entered empty title
+      return; 
     }
     
     const endTime = DateUtils.minutesToTime(DateUtils.timeToMinutes(time) + 30);
